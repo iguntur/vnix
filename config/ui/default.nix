@@ -35,12 +35,12 @@
     # --------------------------------------------------------------------------------
     # winbar
     # --------------------------------------------------------------------------------
-    barbecue = {
-      enable = true;
-      settings = {
-        show_modified = true; # whether to replace file icon with the modified symbol when buffer is modified.
-      };
-    };
+    # barbecue = {
+    #   enable = true;
+    #   settings = {
+    #     show_modified = true; # whether to replace file icon with the modified symbol when buffer is modified.
+    #   };
+    # };
 
     fidget = {
       enable = true;
