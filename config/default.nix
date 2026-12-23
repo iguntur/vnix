@@ -71,10 +71,16 @@
   ];
 
   extraPlugins = [
+    # (pkgs.vimUtils.buildVimPlugin {
+    #   name = "boolean-swap";
+    #   src = ./vnix-plugins/boolean-swap;
+    # })
+
     (pkgs.vimUtils.buildVimPlugin {
-      name = "boolean-swap";
-      src = ./vnix-plugins/boolean-swap;
+      name = "cycle-word";
+      src = ./vnix-plugins/cycle-word;
     })
+
   ]
   ++ lib.optionals config.plugins.vim-dadbod.enable [
     (pkgs.vimUtils.buildVimPlugin {
@@ -94,4 +100,25 @@
       ];
     })
   ];
+
+  extraConfigLua = ''
+    do
+      local cycle_word = require("cycle-word")
+
+      cycle_word.setup()
+
+      vim.keymap.set("n", "<M-b>", cycle_word.next, {
+        expr = true, silent = true, desc = "Cycle word forward",
+      })
+
+      vim.keymap.set("n", "<M-B>", cycle_word.prev, {
+        expr = true, silent = true, desc = "Cycle word backward",
+      })
+    end
+
+    -- vim.keymap.set("n", "<M-b>", require("boolean-swap").toggle, {
+    -- 	silent = true,
+    -- 	desc = "Toggle swap boolean value",
+    -- })
+  '';
 }
