@@ -54,19 +54,19 @@
       options.desc = "Switch to last accessed buffer";
       options.silent = true;
     }
-    {
-      mode = "n";
-      key = "<C-M-]>";
-      action = "<cmd>bnext<cr>";
-      options.desc = "Next Buffer";
-      options.silent = true;
-    }
-    {
-      mode = "n";
-      key = "<C-M-[>";
-      action = "<cmd>bprevious<cr>";
-      options.desc = "Previous Buffer";
-      options.silent = true;
-    }
+    # {
+    #   mode = "n";
+    #   key = "<C-M-]>";
+    #   action = "<cmd>bnext<cr>";
+    #   options.desc = "Next Buffer";
+    #   options.silent = true;
+    # }
+    # {
+    #   mode = "n";
+    #   key = "<C-M-[>";
+    #   action = "<cmd>bprevious<cr>";
+    #   options.desc = "Previous Buffer";
+    #   options.silent = true;
+    # }
   ];
 }
