@@ -4,26 +4,26 @@
 
   colorschemes = {
     ayu = {
-      enable = true;
+      # enable = true;
       settings = {
-        overrides = {
-          Normal = { bg = "None"; };
-          NormalFloat = { bg = "None"; };
-          # ColorColumn = { bg = "None"; };
-          # SignColumn = { bg = "None"; };
-          # Folded = { bg = "None"; };
-          # FoldColumn = { bg = "None"; };
-          # CursorLine = { bg = "None"; };
-          # CursorColumn = { bg = "None"; };
-          # VertSplit = { bg = "None"; };
-        };
+        # overrides = {
+        #   Normal = { bg = "None"; };
+        #   NormalFloat = { bg = "None"; };
+        #   # ColorColumn = { bg = "None"; };
+        #   # SignColumn = { bg = "None"; };
+        #   # Folded = { bg = "None"; };
+        #   # FoldColumn = { bg = "None"; };
+        #   # CursorLine = { bg = "None"; };
+        #   # CursorColumn = { bg = "None"; };
+        #   # VertSplit = { bg = "None"; };
+        # };
       };
     };
 
     catppuccin = {
       # enable = true;
       settings = {
-        transparent_background = true;
+        transparent_background = false;
         dim_inactive = {
           enabled = false; # dims the background color of inactive window
           shade = "dark";
@@ -50,7 +50,7 @@
       flavor = "carbonfox"; # Type: one of “carbonfox”, “dawnfox”, “dayfox”, “duskfox”, “nightfox”, “nordfox”, “terafox”
       settings = {
         options = {
-          transparent = true;
+          transparent = false;
         };
       };
     };
@@ -63,7 +63,7 @@
     };
 
     rose-pine = {
-      # enable = false;
+      # enable = true;
       settings = {
         variant = "main"; # auto, main, moon, dawn
         dark_variant = "main"; # auto, main, moon, dawn
@@ -77,7 +77,7 @@
     };
 
     tokyonight = {
-      # enable = true;
+      enable = true;
       settings = {
         dim_inactive = false;
         terminal_colors = true;
