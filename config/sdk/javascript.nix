@@ -2,7 +2,7 @@
 {
   plugins = {
     typescript-tools = {
-      enable = true;
+      enable = false;
       settings = {
         handlers = { };
         settings = {
@@ -81,7 +81,7 @@
 
     lsp.servers = {
       ts_ls = {
-        enable = !config.plugins.typescript-tools.enable;
+        enable = false;
         settings = rec {
           typescript = {
             inlayHints = {
@@ -103,7 +103,7 @@
 
       # LSP wrapper for typescript extension of vscode
       vtsls = {
-        enable = config.plugins.lsp.servers.ts_ls.enable;
+        enable = !config.plugins.typescript-tools.enable && !config.plugins.lsp.servers.ts_ls.enable;
         filetypes = [
           "javascript"
           "javascriptreact"
@@ -140,39 +140,45 @@
             };
           };
         };
-        onAttach.function = vnix.lsp.onAttach_keymaps [
-          {
-            key = "<leader>co";
-            action = vnix.lsp.buf.action_fn "source.organizeImports";
-            options.desc = "Organize Imports";
-          }
-          {
-            key = "<leader>cM";
-            action = vnix.lsp.buf.action_fn "source.addMissingImports";
-            options.desc = "Add Missing Imports";
-          }
-          {
-            key = "gD";
-            action = vnix.lsp.buf.execute_fn {
-              command = "typescript.goToSourceDefinition";
-              arguments = {
-                __unkeyed-1.__raw = "vim.lsp.util.make_position_params().textDocument.uri";
-                __unkeyed-2.__raw = "vim.lsp.util.make_position_params().position";
+        onAttach.function = /* lua */ ''
+          if client.server_capabilities.inlayHintProvider and vim.lsp.inlay_hint then
+            vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+          end
+
+          ${vnix.lsp.onAttach_keymaps [
+            {
+              key = "<leader>co";
+              action = vnix.lsp.buf.action_fn "source.organizeImports";
+              options.desc = "Organize Imports";
+            }
+            {
+              key = "<leader>cM";
+              action = vnix.lsp.buf.action_fn "source.addMissingImports";
+              options.desc = "Add Missing Imports";
+            }
+            {
+              key = "gD";
+              action = vnix.lsp.buf.execute_fn {
+                command = "typescript.goToSourceDefinition";
+                arguments = {
+                  __unkeyed-1.__raw = "vim.lsp.util.make_position_params(0, 'utf-16').textDocument.uri";
+                  __unkeyed-2.__raw = "vim.lsp.util.make_position_params(0, 'utf-16').position";
+                };
               };
-            };
-            options.desc = "Goto Source Definitions";
-          }
-          {
-            key = "gR";
-            action = vnix.lsp.buf.execute_fn {
-              command = "typescript.findAllFileReferences";
-              arguments = {
-                __unkeyed-1.__raw = "vim.uri_from_bufnr(0)";
+              options.desc = "Goto Source Definitions";
+            }
+            {
+              key = "gR";
+              action = vnix.lsp.buf.execute_fn {
+                command = "typescript.findAllFileReferences";
+                arguments = {
+                  __unkeyed-1.__raw = "vim.uri_from_bufnr(0)";
+                };
               };
-            };
-            options.desc = "Find All References";
-          }
-        ];
+              options.desc = "Find All References";
+            }
+          ]}
+        '';
       };
     };
 
