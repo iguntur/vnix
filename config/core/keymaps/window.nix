@@ -37,7 +37,7 @@
     # --------------------------------------------------------------------------------
     {
       mode = "n";
-      key = "<C-M-h>";
+      key = "<C-h>";
       action = "<C-w>h";
       options = {
         desc = "Go to Left Window";
@@ -46,7 +46,7 @@
     }
     {
       mode = "n";
-      key = "<C-M-j>";
+      key = "<C-j>";
       action = "<C-w>j";
       options = {
         desc = "Go to Lower Window";
@@ -55,7 +55,7 @@
     }
     {
       mode = "n";
-      key = "<C-M-k>";
+      key = "<C-k>";
       action = "<C-w>k";
       options = {
         desc = "Go to Upper Window";
@@ -64,7 +64,7 @@
     }
     {
       mode = "n";
-      key = "<C-M-l>";
+      key = "<C-l>";
       action = "<C-w>l";
       options = {
         desc = "Go to Right Window";
