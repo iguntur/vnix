@@ -13,6 +13,8 @@
     ./markdown.nix
     ./nix.nix
     ./nodejs.nix
+    ./oxfmt.nix
+    ./oxlint.nix
     ./php.nix
     ./python.nix
     ./rust.nix

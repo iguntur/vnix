@@ -80,7 +80,6 @@
     };
 
     lsp.servers = {
-      # eslint.enable = true;
       ts_ls = {
         enable = !config.plugins.typescript-tools.enable;
         settings = rec {
@@ -179,9 +178,7 @@
 
     conform-nvim.settings.formatters_by_ft = rec {
       typescript = {
-        __unkeyed-1 = "biome-check";
-        __unkeyed-2 = "prettierd";
-        __unkeyed-3 = "prettier";
+        __unkeyed-1 = "oxfmt";
         timeout_ms = 2000;
         stop_after_first = true;
       };
@@ -199,9 +196,6 @@
   };
 
   extraPackages = with pkgs; [
-    # biome # Toolchain of the web
-    prettier # Prettier is an opinionated code formatter
-    prettierd # Prettier, as a daemon, for improved formatting speed
-    typescript # Superset of JavaScript that compiles to clean JavaScript output
+    # typescript # Superset of JavaScript that compiles to clean JavaScript output
   ];
 }

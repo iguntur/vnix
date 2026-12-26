@@ -44,9 +44,7 @@
             "trim_newlines"
           ];
           json = {
-            __unkeyed-1 = "biome-check";
-            __unkeyed-2 = "prettierd";
-            __unkeyed-3 = "prettier";
+            __unkeyed-1 = "oxfmt";
             timeout_ms = 2000;
             stop_after_first = true;
           };
@@ -97,9 +95,6 @@
 
   extraPackages = with pkgs; [
     codespell # Fix common misspellings in source code
-    # biome # Toolchain of the web
-    prettier # Prettier is an opinionated code formatter
-    prettierd # Prettier, as a daemon, for improved formatting speed
   ];
 
   # autoCmd = [

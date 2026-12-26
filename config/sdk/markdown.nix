@@ -15,14 +15,10 @@
 
     conform-nvim.settings = {
       formatters_by_ft = {
-        markdown = [
-          "prettierd"
-          "prettier"
-        ];
+        markdown = [ "oxfmt" ];
 
         # markdown = {
-        #   __unkeyed-1 = "prettierd";
-        #   __unkeyed-2 = "prettier";
+        #   __unkeyed-1 = "oxfmt";
         #   timeout_ms = 2000;
         #   stop_after_first = true;
         # };
