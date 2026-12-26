@@ -24,7 +24,7 @@
 
     ./infra.nix
     ./laravel.nix
-    ./latex.nix
+    # ./latex.nix
     ./typst.nix
   ];
 }
