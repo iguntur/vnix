@@ -27,6 +27,21 @@
           component_separators = "";
           # component_separators = { left = ""; right = ""; };
         };
+        sections = {
+          lualine_c = [
+            {
+              __unkeyed-1 = "filename";
+              path = 1;
+              # file_status = true;
+            }
+          ];
+        };
+
+        inactive_sections = {
+          lualine_c = [
+            { __unkeyed-1 = "filename"; path = 1; }
+          ];
+        };
       };
     };
   };
