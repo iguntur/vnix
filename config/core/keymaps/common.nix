@@ -412,6 +412,21 @@
     }
 
     # --------------------------------------------------------------------------------
+    # Multi cursor
+    # --------------------------------------------------------------------------------
+    {
+      mode = "n";
+      key = "<C-c>l";
+      action = lib.nixvim.mkRaw ''
+        function()
+          local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+          vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+        end
+      '';
+      options = { silent = true; desc = "Clear multicursors"; };
+    }
+
+    # --------------------------------------------------------------------------------
     # Integrations
     # --------------------------------------------------------------------------------
     { mode = "n"; key = "<C-t>"; action = "<C-t>zz"; options.silent = true; }
