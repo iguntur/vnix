@@ -20,7 +20,7 @@
       end, { silent = true, desc = "Harpoon list" })
 
       for i = 1, 6 do
-        vim.keymap.set("n", "<localleader>" .. i, function() 
+        vim.keymap.set("n", "<M-" .. i .. ">", function() 
           harpoon:list():select(i)
           vim.cmd.normal({ "zz", bang = true })
         end, { silent = true, desc = "Harpoon target " .. i })
