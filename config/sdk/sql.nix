@@ -62,7 +62,7 @@ in
     };
 
     lsp.servers.sqls = {
-      enable = true;
+      # enable = true;
       onAttach.function = /* lua */ ''
         require('sqls').on_attach(client, bufnr)
       '';
@@ -173,6 +173,8 @@ in
   };
 
   autoCmd = [
+    # ...
+  ] ++ lib.optionals config.plugins.lsp.servers.sqls.enable [
     {
       event = "FileType";
       group = "vnix_database";
@@ -215,6 +217,6 @@ in
     sqruff
   ]
   ++ lib.optionals config.plugins.vim-dadbod.enable (with pkgs; [
-    postgresql_17
+    postgresql_18
   ]);
 }
