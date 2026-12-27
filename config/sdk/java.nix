@@ -5,7 +5,6 @@ let
     "settings.gradle"
     "settings.gradle.kts"
     "pom.xml"
-    "build.gradle"
     "mvnw"
     "gradlew"
     "build.gradle"
@@ -40,29 +39,37 @@ in
     };
 
     lsp.servers = {
-      # java_language_server.enable = false;
       jdtls = {
         enable = true;
-        extraOptions.root_dir.__raw = # lua
-          ''
-            function(a, b)
-              local markers = ${toLuaObject rootMarkers}
-              if type(a) == "number" then
-                local root = vim.fs.root(a, markers)
-                if root then b(root) end
-              else
-                return vim.fs.root(a, markers)
-              end
-            end
-          '';
+        extraOptions = {
+          root_markers = rootMarkers;
+        };
+        settings = {
+          java = {
+            signatureHelp.enabled = true;
+            inlayHints.parameterNames.enabled = "all";
+            contentProvider.preferred = "fernflower";
+            completion.favoriteStaticMembers = [
+              "org.hamcrest.MatcherAssert.assertThat"
+              "org.hamcrest.Matchers.*"
+              "org.hamcrest.CoreMatchers.*"
+              "org.junit.jupiter.api.Assertions.*"
+              "java.util.Objects.requireNonNull"
+              "java.util.Objects.requireNonNullElse"
+              "org.mockito.Mockito.*"
+            ];
+          };
+        };
       };
     };
 
     conform-nvim.settings.formatters_by_ft = {
-      # java = [ "palantir-java-format" ];
+      # Kosongkan agar fallback ke jdtls LSP formatter, atau aktifkan google-java-format
+      # java = [ "google-java-format" ];
     };
   };
 
   # extraPackages = with pkgs; [
+  #   google-java-format
   # ];
 }
