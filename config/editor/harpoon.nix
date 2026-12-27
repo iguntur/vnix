@@ -27,12 +27,12 @@
       end
 
       -- Toggle previous & next buffers stored within Harpoon list
-      vim.keymap.set("n", "<C-M-]>", function()
+      vim.keymap.set("n", "<C-M-[>", function()
         harpoon:list():prev()
         vim.cmd.normal({ "zz", bang = true })
       end, { silent = true, desc = "Previous harpoon target" })
 
-      vim.keymap.set("n", "<C-M-[>", function()
+      vim.keymap.set("n", "<C-M-]>", function()
         harpoon:list():next()
         vim.cmd.normal({ "zz", bang = true })
       end, { silent = true, desc = "Next harpoon target" })
