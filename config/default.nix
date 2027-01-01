@@ -71,16 +71,15 @@
   ];
 
   extraPlugins = [
-    # (pkgs.vimUtils.buildVimPlugin {
-    #   name = "boolean-swap";
-    #   src = ./vnix-plugins/boolean-swap;
-    # })
-
     (pkgs.vimUtils.buildVimPlugin {
-      name = "cycle-word";
-      src = ./vnix-plugins/cycle-word;
+      name = "flipflop";
+      src = pkgs.fetchFromGitHub {
+        owner = "iguntur";
+        repo = "flipflop.nvim";
+        rev = "f924739d0fdb9a81d740bc4b6fe23a9ab13ed753";
+        hash = "sha256-65igyZubm53o9bYNC+WEX4bS9BlyDHbeO0LACa/pHL8=";
+      };
     })
-
   ]
   ++ lib.optionals config.plugins.vim-dadbod.enable [
     (pkgs.vimUtils.buildVimPlugin {
@@ -103,22 +102,27 @@
 
   extraConfigLua = ''
     do
-      local cycle_word = require("cycle-word")
+      local flipflop = require("flipflop")
 
-      cycle_word.setup()
+      flipflop.setup({
+        groups = {
+          { "forward", "backward" },
+          { "front", "back" },
+          { "frontend", "backend" },
+          { "pass", "fail" },
+          { "start", "end" },
+          { "success", "error" },
+          { "play", "stop", "pause" },
+        }
+      })
 
-      vim.keymap.set("n", "<M-b>", cycle_word.next, {
+      vim.keymap.set("n", "<M-b>", flipflop.next, {
         expr = true, silent = true, desc = "Cycle word forward",
       })
 
-      vim.keymap.set("n", "<M-B>", cycle_word.prev, {
+      vim.keymap.set("n", "<M-B>", flipflop.prev, {
         expr = true, silent = true, desc = "Cycle word backward",
       })
     end
-
-    -- vim.keymap.set("n", "<M-b>", require("boolean-swap").toggle, {
-    -- 	silent = true,
-    -- 	desc = "Toggle swap boolean value",
-    -- })
   '';
 }
